@@ -1,0 +1,27 @@
+[flake8]
+# Maximum line length (Black default is 88)
+max-line-length = 88
+
+# Exclude these directories
+exclude =
+    migrations/
+    .git/
+    __pycache__/
+    venv/
+    env/
+    node_modules/
+    settings.py
+
+# Ignore specific errors
+ignore =
+    E203,  # whitespace before ':'
+    W503,  # line break before binary operator
+    E501,  # line too long (handled by Black)
+
+# Django-specific settings
+django_settings_module = your_project.settings
+
+# Per-file exceptions
+per-file-ignores =
+    __init__.py:F401  # Unused imports in __init__.py
+    */migrations/*:ALL  # Ignore all linting in migrations
