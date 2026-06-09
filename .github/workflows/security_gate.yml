@@ -1,7 +1,17 @@
 # .github/workflows/security-gate.yml
 name: Security Gate
 
-on: pull_request
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+      
+  workflow_dispatch:
+
 
 jobs:
   security-gate:
