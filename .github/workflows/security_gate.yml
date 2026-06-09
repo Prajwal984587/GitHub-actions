@@ -1,0 +1,26 @@
+# .github/workflows/security-gate.yml
+name: Security Gate
+
+on: pull_request
+
+jobs:
+  security-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Security Scan
+        run: |
+          pip install bandit safety
+          
+          # Fail if ANY HIGH severity issues found
+          bandit -r . -ll
+          
+          # Fail if ANY vulnerability found (change to --fail-on=high for lenient)
+          safety check --fail-on=medium
+
+      - name: Security Gate Result
+        if: failure()
+        run: |
+          echo "❌ Security gate failed! Fix vulnerabilities before merging."
+          exit 1
